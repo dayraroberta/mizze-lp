@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Partners Section */
+.partners-section {
+  width: 100%;
+  color: white;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+
+.partners-layout {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Coluna esquerda - texto */
+.partners-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.partners-title {
+  font-size: 18px;
+  font-weight: 500;
+  text-align: left;
+  text-transform: uppercase;
+  color: #DA417F;
+}
+
+.partners-subtitle {
+  margin-top: 24px;
+  font-size: 36px;
+  font-weight: 500;
+  text-align: left;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.partners-description {
+  margin-top: 24px;
+}
+
+.partners-description-text {
+  font-size: 16px;
+  font-weight: 400;
+  max-width: 520px;
+  margin: 0;
+  text-align: left;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+}
+
+/* Coluna direita - GIF */
+.partners-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.partners-gif {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(218, 65, 127, 0.15);
+}
+
+/* Container de Slides */
+.slides-container {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-content {
+  text-align: center;
+  z-index: 2;
+}
+
+.slide-content h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.slide-content p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Setas de Navegação */
+.nav-arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 3;
+}
+
+.nav-arrow {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.nav-arrow:hover {
+  color: #DA417F;
+  transform: scale(1.2);
+}
+
+/* Controles Externos */
+.external-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 690px;
+}
+
+/* Barra de Progresso - Externa e branca */
+.progress-container {
+  flex: 1;
+  height: 4px;
+  background: #191919;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #9D9D9D;
+  transition: width 0.1s linear;
+  border-radius: 2px;
+}
+
+/* Botão Play/Pause - Menor e ao lado da barra */
+.play-pause-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #9d9d9d;
+  flex-shrink: 0;
+}
+
+.play-pause-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .partners-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .partners-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .partners-title,
+  .partners-subtitle,
+  .partners-description-text {
+    text-align: center;
+  }
+
+  .partners-description-text {
+    max-width: 100%;
+  }
+
+  .partners-visual {
+    min-height: 300px;
+  }
+
+  .partners-gif {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .partners-subtitle {
+    font-size: 28px;
+  }
+
+  .partners-gif {
+    border-radius: 12px;
+  }
+}
+
+/* --- Estilos dos slides (comentados por enquanto, reativar quando usar slides) --- */
+/* .slides-container { ... } */
+/* .slides-wrapper { ... } */
+/* .slide { ... } */
+/* .slide.active { ... } */
+/* .nav-arrows { ... } */
+/* .external-controls { ... } */
+/* .progress-container { ... } */
+/* .progress-bar { ... } */
+/* .play-pause-btn { ... } */

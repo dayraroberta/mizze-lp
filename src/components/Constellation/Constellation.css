@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* === SECTION PRINCIPAL === */
+.constellation-section {
+  padding: 40px 245px 60px;
+  width: 100%;
+  color: white;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.constellation-title {
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #DA417F;
+}
+
+.constellation-subtitle {
+  margin-top: 25px;
+  width: 600px;
+  font-size: 36px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.explore-constellation {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.explore-constellation:hover {
+  transform: scale(1.02);
+  cursor: default;
+}
+
+.explore-constellation-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.explore-constellation-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* === LAYOUT CONSTELAÇÃO === */
+.constellation-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* permite posicionar o card dentro */
+  margin-top: 60px;
+}
+
+.constellation-container {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+/* === MAPA DA CONSTELAÇÃO === */
+.constellation-map {
+  position: relative;
+  width: 1000px;
+  height: 400px;         /* maior do que o necessário */
+  overflow: visible;     /* ESSENCIAL para mostrar os pontos fora da box */
+}
+
+.constellation-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 600px; /* suficiente para cobrir até os pontos negativos */
+  overflow: visible;
+}
+
+.star-point {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: #222;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.star-point:hover,
+.star-point.active {
+  background-color: #e63994;
+}
+
+.star-point.active {
+  animation: starPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(218, 65, 127, 0.6), 0 0 24px rgba(218, 65, 127, 0.3);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(218, 65, 127, 0.6), 0 0 24px rgba(218, 65, 127, 0.3);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(218, 65, 127, 0.8), 0 0 40px rgba(218, 65, 127, 0.4);
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+/* === CARD FLUTUANTE ALINHADO AOS ÚLTIMOS PONTOS === */
+.constellation-card {
+  position: absolute;
+  right: 0;
+  top: 130px;
+  background: #121212;
+  border-radius: 16px;
+  padding: 24px 18px;
+  color: white;
+  width: 360px;
+  animation: cardFadeIn 0.4s ease-out;
+  font-size: 12px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0px 0px 1px rgb(169,47,111);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.constellation-card strong {
+  font-size: 15px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.constellation-card p {
+  margin-bottom: 20px;
+}
+
+.arrow-group {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.arrow {
+  color: #DA417F;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.highlight {
+  color: #DA417F;
+  font-weight: 600;
+}
+
+/* Step dots — hidden on desktop, shown on mobile */
+.constellation-dots {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.constellation-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.constellation-dot--active {
+  background: #DA417F;
+  transform: scale(1.3);
+}
+
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 1024px) {
+  .constellation-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .constellation-card {
+    position: static;
+    transform: none;
+    margin: 40px auto 0;
+  }
+
+  .constellation-map {
+    transform: scale(0.95);
+  }
+}
+
+@media (max-width: 768px) {
+  .constellation-section {
+    padding: 40px 20px 60px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .constellation-subtitle {
+    font-size: 24px;
+    width: 100%;
+  }
+
+  /* Hide the SVG map on mobile — it doesn't scale with absolute positions */
+  .constellation-map {
+    display: none;
+  }
+
+  .constellation-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .constellation-card {
+    position: static;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .constellation-card strong {
+    font-size: 18px;
+  }
+
+  .constellation-card p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .arrow-group {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .arrow {
+    font-size: 22px;
+    padding: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(218, 65, 127, 0.3);
+    transition: background 0.2s ease;
+  }
+
+  .arrow:hover {
+    background: rgba(218, 65, 127, 0.15);
+  }
+
+  .explore-constellation {
+    justify-content: center;
+  }
+
+  .constellation-dots {
+    display: flex;
+  }
+}

@@ -1,0 +1,516 @@
+/* Hero content */
+.hero-content {
+  min-height: 85vh;
+  color: white;
+  text-align: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  position: relative;
+  
+    /* fade inferior */
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) 75%,
+    rgba(0,0,0,0) 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,1) 75%,
+    rgba(0,0,0,0) 100%
+  );
+
+}
+
+
+
+.hero-content h1 {
+  font-size: 52px;
+  margin-top: -70px;
+  font-weight: 600;
+  line-height: 1.2;
+  z-index: 10;
+  max-width: 1300px;
+  padding: 0 20px;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #EEAAC5, #CC286A);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+.planet-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  width: 100%;
+  max-width: 1600px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+  perspective: 1200px;
+  overflow: visible;
+  box-sizing: border-box;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+
+
+.planet-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Quando é o canvas 3D, tamanho próprio e centralizado */
+.planet-3d.planet-3d-canvas {
+  width: 100%;
+  max-width: 1200px;
+  height: 420px;
+  margin: 0 auto;
+}
+
+.planet-3d::after {
+  content: '';
+  position: absolute;
+  inset: -80px;
+  z-index: -1;
+}
+
+
+.planet {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+/* Container do canvas 3D (planeta com hover) */
+.planet-3d-canvas {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Wrapper com tamanho fixo para o Canvas do R3F não quebrar */
+.planet-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  display: block;
+  background: transparent;
+}
+
+/* Suspense e o container do Canvas preenchem o wrapper */
+.planet-canvas-wrapper > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0;
+  display: block !important;
+  background: transparent !important;
+}
+
+.planet-canvas-wrapper > div > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  background: transparent !important;
+}
+
+.planet-canvas-wrapper canvas {
+  display: block !important;
+  background: transparent !important;
+}
+
+.planet-canvas-loading {
+  width: 100%;
+  height: 420px;
+  min-height: 380px;
+  background: transparent;
+}
+
+
+.stars-container {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* Estrelas com glows */
+.star {
+  position: absolute;
+  z-index: 7;
+  animation: twinkle 2s infinite alternate;
+  font-family: Arial, sans-serif;
+  user-select: none;
+  pointer-events: none;
+}
+
+.star::before {
+  content: "★";
+  color: white;
+  text-shadow: 
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 15px currentColor,
+    0 0 20px currentColor;
+  z-index: 10;
+}
+
+/* Diferentes tamanhos e posições para as estrelas */
+.star-1 {
+  font-size: 3px;
+  top: 62%;
+  left: 22%;
+  color: #DA417F;
+  animation-delay: 0s;
+}
+
+.star-2 {
+  font-size: 3px;
+  top: 72%;
+  right: 17%;
+  color: #EEAAC5;
+  animation-delay: 0.5s;
+}
+
+.star-3 {
+  font-size: 3px;
+  top: 52%;
+  left: 58%;
+  color: #CC286A;
+  animation-delay: 1s;
+}
+
+.star-4 {
+  font-size: 3px;
+  top: 78%;
+  left: 37%;
+  color: #FFFFFF;
+  animation-delay: 1.5s;
+}
+
+.star-5 {
+  font-size: 3px;
+  top: 57%;
+  right: 38%;
+  color: #DA417F;
+  animation-delay: 0.3s;
+}
+
+.star-6 {
+  font-size: 3px;
+  top: 73%;
+  right: 27%;
+  color: #EEAAC5;
+  animation-delay: 0.8s;
+}
+
+.star-7 {
+  font-size: 3px;
+  top: 67%;
+  left: 47%;
+  color: #FFFFFF;
+  animation-delay: 1.2s;
+}
+
+.star-8 {
+  font-size: 3px;
+  top: 83%;
+  right: 48%;
+  color: #CC286A;
+  animation-delay: 0.2s;
+}
+
+.star-9 {
+  font-size: 3px;
+  top: 47%;
+  left: 27%;
+  color: #DA417F;
+  animation-delay: 1.8s;
+}
+
+.star-10 {
+  font-size: 3px;
+  top: 72%;
+  right: 33%;
+  color: #EEAAC5;
+  animation-delay: 0.7s;
+}
+
+.star-11 {
+  font-size: 3px;
+  top: 42%;
+  left: 42%;
+  color: #FFFFFF;
+  animation-delay: 0.4s;
+}
+
+.star-12 {
+  font-size: 3px;
+  top: 67%;
+  right: 58%;
+  color: #CC286A;
+  animation-delay: 1.1s;
+}
+
+.star-13 {
+  font-size: 3px;
+  top: 76%;
+  left: 53%;
+  color: #DA417F;
+  animation-delay: 0.6s;
+}
+
+.star-14 {
+  font-size: 3px;
+  top: 54%;
+  right: 22%;
+  color: #EEAAC5;
+  animation-delay: 1.4s;
+}
+
+.star-15 {
+  font-size: 3px;
+  top: 80%;
+  left: 63%;
+  color: #FFFFFF;
+  animation-delay: 0.9s;
+}
+
+.star-16 {
+  font-size: 3px;
+  top: 44%;
+  right: 43%;
+  color: #CC286A;
+  animation-delay: 1.6s;
+}
+
+.star-17 {
+  font-size: 3px;
+  top: 70%;
+  left: 32%;
+  color: #DA417F;
+  animation-delay: 0.1s;
+}
+
+.star-18 {
+  font-size: 3px;
+  top: 60%;
+  right: 53%;
+  color: #EEAAC5;
+  animation-delay: 1.3s;
+}
+
+.star-19 {
+  font-size: 3px;
+  top: 86%;
+  left: 42%;
+  color: #FFFFFF;
+  animation-delay: 0.75s;
+}
+
+.star-20 {
+  font-size: 3px;
+  top: 50%;
+  right: 32%;
+  color: #CC286A;
+  animation-delay: 1.7s;
+}
+
+.star-21 {
+  font-size: 3px;
+  top: 49%;
+  left: 35%;
+  color: #FFFFFF;
+  animation-delay: 0.9s;
+}
+
+.star-22 {
+  font-size: 3px;
+  top: 65%;
+  left: 39%;
+  color: #EEAAC5;
+  animation-delay: 1.9s;
+}
+
+.star-23 {
+  font-size: 3px;
+  top: 81%;
+  right: 29%;
+  color: #DA417F;
+  animation-delay: 0.35s;
+}
+
+.star-24 {
+  font-size: 3px;
+  top: 46%;
+  right: 51%;
+  color: #CC286A;
+  animation-delay: 1.25s;
+}
+
+.star-25 {
+  font-size: 3px;
+  top: 74%;
+  left: 49%;
+  color: #FFFFFF;
+  animation-delay: 0.65s;
+}
+
+.star-26 {
+  font-size: 3px;
+  top: 59%;
+  right: 41%;
+  color: #EEAAC5;
+  animation-delay: 1.45s;
+}
+
+.star-27 {
+  font-size: 3px;
+  top: 84%;
+  left: 51%;
+  color: #DA417F;
+  animation-delay: 0.15s;
+}
+
+.star-28 {
+  font-size: 3px;
+  top: 43%;
+  left: 50%;
+  color: #CC286A;
+  animation-delay: 1.75s;
+}
+
+.star-29 {
+  font-size: 3px;
+  top: 69%;
+  right: 46%;
+  color: #FFFFFF;
+  animation-delay: 0.85s;
+}
+
+.star-30 {
+  font-size: 3px;
+  top: 77%;
+  right: 37%;
+  color: #EEAAC5;
+  animation-delay: 1.55s;
+}
+
+/* Animação de piscar das estrelas */
+@keyframes twinkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+
+.tagline {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  letter-spacing: 2px;
+  font-weight: 500;
+  color: #FFFFFF;
+  opacity: 0.8;
+}
+
+/* Responsividade do Hero Content */
+@media (max-width: 1240px) {
+  .hero-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 1.8rem;
+    margin-top: 120px;
+  }
+  
+  .tagline {
+    font-size: 0.9rem;
+  }
+
+  /* Container do planeta em mobile */
+  .planet-container {
+    height: 320px;
+    padding: 0 10px;
+  }
+
+  /* Canvas menor em mobile */
+  .planet-3d.planet-3d-canvas {
+    height: 320px;
+    max-width: 100%;
+  }
+
+  .planet-canvas-wrapper {
+    height: 320px;
+  }
+
+  .planet-canvas-loading {
+    height: 320px;
+    min-height: 280px;
+  }
+  
+  /* Ajustar posições das estrelas em mobile */
+  .star-1, .star-2, .star-3, .star-4, .star-5,
+  .star-6, .star-7, .star-8, .star-9, .star-10,
+  .star-11, .star-12, .star-13, .star-14, .star-15,
+  .star-16, .star-17, .star-18, .star-19, .star-20,
+  .star-21, .star-22, .star-23, .star-24, .star-25,
+  .star-26, .star-27, .star-28, .star-29, .star-30 {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 1.5rem;
+    margin-top: 100px;
+  }
+
+  .planet-container {
+    height: 280px;
+  }
+
+  .planet-3d.planet-3d-canvas {
+    height: 280px;
+  }
+
+  .planet-canvas-wrapper {
+    height: 280px;
+  }
+
+  .planet-canvas-loading {
+    height: 280px;
+    min-height: 240px;
+  }
+} 
