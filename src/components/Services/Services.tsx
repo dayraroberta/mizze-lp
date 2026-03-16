@@ -20,7 +20,7 @@ const servicesData: ServiceData[] = [
       'Desenvolvemos sistemas personalizados que se adaptam às operações do seu negócio. Automatize processos, otimize fluxos e ganhe eficiência com softwares sob medida, construídos com as tecnologias mais avançadas do mercado.',
     cta: 'Comece seu software agora!',
     badges: ['Seguro', 'Navegação', 'Sob medida'],
-    image: '/assets/service-software.jpg',
+    image: '/assets/service-software.png',
   },
   {
     tab: 'Aplicativos Mobile',
@@ -29,7 +29,7 @@ const servicesData: ServiceData[] = [
       'Criamos aplicativos nativos e híbridos com foco total em performance, design intuitivo e experiência do usuário. Do conceito ao deploy nas lojas, desenvolvemos apps que se destacam e retêm usuários.',
     cta: 'Solicite um orçamento',
     badges: ['Rápido', 'Intuitivo', 'Multiplataforma'],
-    image: '/assets/service-mobile.jpg',
+    image: '/assets/service-mobile.png',
   },
   {
     tab: 'Sites',
@@ -38,7 +38,7 @@ const servicesData: ServiceData[] = [
       'Desenvolvemos sites institucionais, landing pages e portais com design premium, performance otimizada e SEO estratégico. Cada página é pensada para converter visitantes em clientes e fortalecer sua marca no digital.',
     cta: 'Solicite um orçamento',
     badges: ['Responsivo', 'SEO', 'Conversão'],
-    image: '/assets/service-sites.jpg',
+    image: '/assets/service-sites.png',
   },
   {
     tab: 'E-commerces',
@@ -49,7 +49,7 @@ const servicesData: ServiceData[] = [
       'Seu e-commerce rápido, indexável e pronto para performar nos buscadores. Integramos com ERP, gateways de pagamento, logística e marketplaces como Mercado Livre, Magalu e Amazon.',
     cta: 'Vamos começar seu e-commerce',
     badges: ['Seguro', 'Checkout rápido', 'Integrações'],
-    image: '/assets/service-ecommerce.jpg',
+    image: '/assets/service-ecommerce.png',
   },
   {
     tab: 'Automações',
@@ -58,7 +58,7 @@ const servicesData: ServiceData[] = [
       'Criamos automações inteligentes que eliminam tarefas repetitivas, integram sistemas e aceleram fluxos de trabalho. De workflows internos a integrações entre plataformas, transformamos operações manuais em processos eficientes que funcionam 24/7.',
     cta: 'Automatize agora',
     badges: ['Eficiência', 'Integração', '24/7'],
-    image: '/assets/service-automation.jpg',
+    image: '/assets/service-automation.png',
   },
   {
     tab: 'Inteligência Artificial',
@@ -67,7 +67,7 @@ const servicesData: ServiceData[] = [
       'Quer fazer algo com inteligência artificial? Nós fazemos. De chatbots e assistentes virtuais a modelos preditivos e agentes autônomos — transformamos IA em soluções reais que geram resultado. Não importa o desafio, a gente encontra o caminho.',
     cta: 'Descubra o que a IA pode fazer por você',
     badges: ['IA', 'Agentes', 'Inovação'],
-    image: '/assets/service-ia.jpg',
+    image: '/assets/service-ia.png',
   },
 ];
 
