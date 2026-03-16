@@ -1,5 +1,6 @@
 import React from 'react';
 import './Header.css';
+import mizzleLogo from '../../assets/mizzle_header.svg';
 
 const Header: React.FC = () => {
   return (
@@ -7,7 +8,7 @@ const Header: React.FC = () => {
       <div className="logo-wrapper">
         <div className="logo-glow"></div>
         <img 
-          src="/src/assets/mizzle_header.svg" 
+          src={mizzleLogo} 
           alt="Mizzle Header" 
           className="mizzleheader" 
         />

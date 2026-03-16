@@ -55,6 +55,7 @@ header {
   background-color: transparent !important;
   border: 1px solid #DA417F;
   color: #FFFFFF;
+  text-decoration: none;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 500;
   font-size: 16px;
