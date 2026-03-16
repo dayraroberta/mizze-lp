@@ -108,6 +108,7 @@
   overflow: hidden;
   pointer-events: auto;
   cursor: pointer;
+  touch-action: pan-y;
 }
 
 /* Wrapper com tamanho fixo para o Canvas do R3F não quebrar */
@@ -138,6 +139,7 @@
 .planet-canvas-wrapper canvas {
   display: block !important;
   background: transparent !important;
+  touch-action: pan-y !important;
 }
 
 .planet-canvas-loading {
@@ -465,10 +467,11 @@
     padding: 0 10px;
   }
 
-  /* Canvas menor em mobile */
+  /* Canvas menor em mobile — desativar interação para não travar scroll */
   .planet-3d.planet-3d-canvas {
     height: 320px;
     max-width: 100%;
+    pointer-events: none;
   }
 
   .planet-canvas-wrapper {
